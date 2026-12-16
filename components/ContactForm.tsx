@@ -31,10 +31,10 @@ export function ContactForm() {
       </label>
       <label>
         Message
-        <textarea name="message" rows={5} placeholder="Tell me what your team is trying to launch or roll out" required />
+        <textarea name="message" rows={5} placeholder="Tell me about your team and the opportunity" required />
       </label>
       <button className="button" type="submit">
-        <SendIcon /> Send message
+        <SendIcon /> Open email draft
       </button>
       {sent && (
         <p className="form-note" role="status" aria-live="polite">

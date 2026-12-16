@@ -8,7 +8,7 @@ import { siteCopy } from "@/lib/copy";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${siteCopy.hero.sub} Based in ${person.location}.`,
+  description: `${person.name} is a digital marketer, educator and speaker based in ${person.location}, pursuing an ${person.degree} at NC State.`,
 };
 
 export default function AboutPage() {
@@ -17,9 +17,13 @@ export default function AboutPage() {
       <header className="page-hero container about-hero">
         <div>
           <p className="eyebrow">About</p>
-          <h1>{siteCopy.tagline}</h1>
-          <p className="lede">{siteCopy.hero.sub}</p>
+          <h1>{person.greeting}</h1>
+          <p className="lede">{intro}</p>
           <p className="lede lede-soft">{siteCopy.focus.statement}</p>
+          <div className="hero-actions">
+            <Link className="button" href="/direction">Summer 2027 interests <ArrowRightIcon /></Link>
+            <Link className="text-link" href="/experience">My experience <ArrowRightIcon /></Link>
+          </div>
         </div>
         <div className="about-photo">
           <Image
@@ -36,23 +40,21 @@ export default function AboutPage() {
       <section className="section-tint section">
         <div className="container two-col">
           <div>
-            <h2 className="col-heading">{person.greeting}</h2>
-            <p className="prose">{intro}</p>
+            <h2 className="col-heading">My work in the Caribbean</h2>
             <p className="prose">
-              {person.degree}. {person.degreeStatus}. Based in {person.location}.
+              I founded Innov8tion Hub in Kingston to work with Caribbean and diaspora
+              businesses on brand strategy, websites and marketing. I also train teams
+              to use digital tools and AI in their own work.
             </p>
             <p className="prose">
-              <Link className="text-link" href="/experience">
-                Experience <ArrowRightIcon />
-              </Link>{" "}
-              <Link className="text-link" href="/direction">
-                Direction <ArrowRightIcon />
-              </Link>
+              As Chief Strategy Officer at CapSol Advisory, I work on Caribbean expansion.
+              For a tourism operator considering Jamaica, that meant comparing more than
+              15 regional operators and looking at infrastructure and financial projections.
             </p>
+            <a className="text-link" href={person.hubEssay}>Why I started Innov8tion Hub <ArrowRightIcon /></a>
           </div>
           <div>
-            <h2 className="col-heading">Services offered</h2>
-            <p className="prose">Here&apos;s how we can work together.</p>
+            <h2 className="col-heading">Consulting and speaking</h2>
             <ul className="rows">
               {services.map((s) => (
                 <li key={s.name}>
@@ -61,6 +63,7 @@ export default function AboutPage() {
                       <span className="row-text">
                         <span className="row-title">{s.name}</span>
                       </span>
+                      <ArrowRightIcon />
                     </a>
                   ) : (
                     <div className="row">

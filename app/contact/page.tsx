@@ -21,8 +21,8 @@ export default function ContactPage() {
         <div>
           <ContactForm />
           <p className="contact-alt">
-            Or write to <a href={`mailto:${person.email}`}>{person.email}</a>, or{" "}
-            <a href={person.discovery}>schedule a free discovery call</a>.
+            This form opens your email app. You can also write directly to{" "}
+            <a href={`mailto:${person.email}`}>{person.email}</a>.
           </p>
         </div>
         <ul className="contact-list">

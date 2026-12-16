@@ -1,50 +1,21 @@
-// Site copy supplied by Monique ("Monique McIntosh Portfolio - Claude.pdf"). Kept verbatim where it fits.
-
 export const siteCopy = {
-  tagline: "Two roles, one skill: getting people to use what gets built",
+  tagline: "AI Adoption & Product Marketing",
   hero: {
-    headline: "I teach people to use new technology, and I write the story that makes it stick.",
-    sub: "Digital marketer, educator and speaker. For years I’ve trained entrepreneurs, creatives and teams to adopt digital tools, and marketed products to the people who use them. Now I’m formalizing that practice in a Master’s in Technical Communication, with a focus on AI adoption.",
-    status: "Seeking a Summer 2027 internship in AI adoption or product marketing",
-    degreeLine:
-      "M.S. in Technical Communication, NC State. In progress, expected May 2028. Based in North Carolina.",
-    primaryCta: "Email Monique",
-    secondaryCta: "See the work",
+    intro: "I’m Monique McIntosh, a digital marketer and educator looking for a",
+    internship: "Summer 2027 internship",
+    focus: "in AI adoption or product marketing.",
   },
   focus: {
-    statement:
-      "New technology fails when people don’t understand it, trust it or see themselves in it. My work sits in that gap, for business and consumer audiences alike.",
-    areas: [
-      {
-        title: "AI adoption and enablement",
-        tagline: "Helping teams and customers move from curiosity to confident daily use.",
-        points: [
-          "Hundreds of hours of live and virtual training for beginners, entrepreneurs, creatives and job seekers",
-          "Curriculum built around real tasks, so learners leave with something they can use that week",
-          "Plain-language explainers, review sessions and workshop materials",
-          "Technical Communication training in documentation, usability and audience analysis",
-        ],
-      },
-      {
-        title: "Product marketing",
-        tagline: "Turning what a product does into what an audience needs to hear.",
-        points: [
-          "Served as Marketing Manager at a payments company, representing the product at Expo Jamaica 2023",
-          "Brand and content work for Red Stripe, L’Oréal and local businesses",
-          "Positioning, messaging and launch content across social, events and PR",
-          "Speaker on fintech, creator monetization and the Caribbean tech sector",
-        ],
-      },
-    ],
+    statement: "At NC State, I’m studying documentation, usability and audience analysis as part of my M.S. in Technical Communication. I’m especially interested in how people learn to use AI tools in their day-to-day work.",
   },
   work: {
     title: "Selected work",
     intro:
-      "Each project below shows how I’d approach adoption: know the audience, teach by doing, and communicate clearly.",
+      "From a course on AI for hospitality owners to a payments product for merchants, my work starts with what people need to do.",
   },
   speaking: {
     title: "Teaching and speaking",
-    intro: "I’m comfortable at the front of a room, a conference stage or a Zoom grid.",
+    intro: "I teach digital marketing in classrooms and online, and speak about fintech, creator income and the Caribbean tech sector.",
     groups: [
       {
         title: "Conferences and panels",
@@ -77,40 +48,18 @@ export const siteCopy = {
   organizations: {
     title: "Organizations I’ve served",
     intro: "Corporate, nonprofit, education and small-business clients across Jamaica and the Caribbean.",
-    names: [
-      "Red Stripe",
-      "L’Oréal",
-      "HEART/NSTA Trust",
-      "Kingston Wharves",
-      "JMEA",
-      "JTDA",
-      "SkyBlue Transaction Solutions",
-      "Kingston Creative",
-      "Catapult Arts Grant",
-      "Northern Caribbean University",
-      "Morris Entrepreneurship Centre",
-      "Institute of Law and Economics",
-      "Epic Transformation",
-      "Chic Digital",
-      "Regency Bar and Lounge",
-      "Kamila’s Kitchen",
-      "ProChoice",
-      "Milani",
-      "BESSA",
-    ],
-    testimonial:
-      "Dr. Esther Zeledon, Founder and CEO of Be Act Change, shared a video testimonial after working with Monique as a digital strategy and marketing coaching client.",
   },
   contact: {
-    headline: "Hosting a Summer 2027 internship in AI adoption or product marketing?",
-    body: "I’d like to hear what your team is trying to launch or roll out.",
-    cta: "Start a conversation",
+    headline: "Hiring for Summer 2027?",
+    body: "I’m looking for an internship in AI adoption or product marketing. I’d love to hear about your team and the people you’re building for.",
     footer: "Monique McIntosh, North Carolina",
   },
 };
 
 export type Project = {
   slug: string;
+  category: string;
+  summary: string;
   title: string;
   role: string;
   audience: string;
@@ -120,22 +69,57 @@ export type Project = {
   figure: string;
   figureLabel: string;
   gallery?: string[];
+  related?: { label: string; text: string };
 };
 
 export const projects: Project[] = [
   {
+    slug: "digital-training",
+    category: "AI adoption & enablement",
+    title: "Teaching digital and AI skills in hospitality",
+    role: "Course co-developer",
+    summary: "I co-developed a Digital and AI Transformation course for 30 Caribbean hospitality owners. The course earned a 95% satisfaction rating.",
+    audience: "Thirty hospitality business owners in the Caribbean.",
+    did: "I worked with Epic Transformation and the Caribbean Tourism Organization to develop a Digital and AI Transformation course for hospitality businesses.",
+    whyLabel: "Course feedback",
+    why: "The course received a 95% satisfaction rating.",
+    figure: "95%",
+    figureLabel: "course satisfaction",
+    related: {
+      label: "Beyond hospitality",
+      text: "Since March 2020, I’ve designed and taught courses in digital marketing, entrepreneurship and online sales for HEART Trust NSTA, Northern Caribbean University, Kingston Creative and others. I’ve trained more than 2,500 creatives across the Caribbean. A separate social media course for Guardian Group sales representatives earned a 98% satisfaction rating.",
+    },
+  },
+  {
+    slug: "marketing-a-payments-product",
+    category: "Product marketing",
+    title: "Introducing merchants to eZeePayments",
+    role: "Marketing Manager, eZeePayments",
+    summary: "I explained digital payments to business owners in person and on camera at Expo Jamaica. Our booth generated hundreds of qualified B2B leads.",
+    audience: "Business owners and other visitors to Expo Jamaica 2023.",
+    did: "I led the company’s presence and video content at Expo Jamaica, where we had a booth for the first time. I also spoke on the Innovating Finance panel at JTDA Biztech 2023.",
+    whyLabel: "Product communication",
+    why: "I explained a technical product to non-technical buyers in person, on camera and on stage.",
+    figure: "150%+",
+    figureLabel: "year-over-year growth in organic leads",
+  },
+  {
     slug: "digital-entrepreneurship",
+    category: "Course design & training",
+    summary: "I taught a free eight-week program on starting a digital business, building a website and selling online.",
     title: "Digital entrepreneurship for unemployed youth",
     role: "Trainer, Morris Entrepreneurship Centre, Northern Caribbean University",
     audience: "Unemployed young people aged 18 to 25 and small business operators who wanted an online presence.",
     did: "Taught an 8-week, free program on starting a digital business, building a website and selling online, beginning in January 2023.",
     whyLabel: "Why it matters for AI adoption",
-    why: "This is the same job as rolling out an AI tool: a mixed-experience audience, no prior assumptions, and a fixed window to build real skill.",
+    why: "For a group with different levels of experience, I’d give everyone a concrete task to practice with an AI tool, just as this course centered on building a website.",
     figure: "8 weeks",
     figureLabel: "free program, January 2023",
   },
   {
     slug: "digital-marketing-for-creatives",
+    category: "Digital marketing training",
+    summary: "I used local creators’ work to show artists and business owners how to choose a social channel for their audience.",
     title: "Digital marketing for creatives",
     role: "Facilitator, Catapult Arts Grant and Kingston Creative",
     audience:
@@ -148,26 +132,17 @@ export const projects: Project[] = [
     gallery: ["/images/workshop-classroom.jpg"],
   },
   {
-    slug: "marketing-a-payments-product",
-    title: "Marketing a payments product",
-    role: "Marketing Manager, eZeePayments",
-    audience: "Business owners and exhibition visitors at Expo Jamaica 2023, in the fintech space.",
-    did: "Led the company’s presence and video content at the expo, and spoke on the Innovating Finance panel at the JTDA Biztech 2023 Techfusion conference.",
-    whyLabel: "Why it matters for product marketing",
-    why: "I’ve explained a technical product to non-technical buyers in person, on camera and on stage.",
-    figure: "Expo 2023",
-    figureLabel: "Expo Jamaica and JTDA Biztech",
-  },
-  {
     slug: "brand-content-at-scale",
-    title: "Brand content at scale",
+    category: "Brand marketing",
+    title: "Social content for Red Stripe",
+    summary: "I managed social media content and worked on Beer Love Season 2. Red Stripe Corporate reached 329% of its LinkedIn engagement target.",
     role: "Social media management and production, Red Stripe (part of Heineken)",
     audience: "Consumers of one of Jamaica’s best-known beverage brands.",
     did: "Managed social media content and worked as a production assistant on Beer Love Season 2. I also spoke at Red Stripe’s Amplified Mentorship event.",
     whyLabel: "Why it matters for product marketing",
     why: "Consistent voice, campaign thinking and audience work for a consumer brand with a strong identity.",
-    figure: "Red Stripe",
-    figureLabel: "Beer Love Season 2",
+    figure: "329%",
+    figureLabel: "of the LinkedIn engagement target",
   },
 ];
 

@@ -3,8 +3,8 @@ export const person = {
   location: "North Carolina",
   title: "Professional Digital Marketer, Freelance Marketing Consultant, Educator & Speaker",
   greeting: "Hi, I'm Monique!",
-  degree: "M.S. Technical Communication, NC State",
-  degreeStatus: "In progress, expected May 2028",
+  degree: "M.S. in Technical Communication",
+  degreeStatus: "Expected May 2028",
   email: "hello@iammoniquemcintosh.com",
   phone: "876 291 8819",
   phoneHref: "tel:+18762918819",
@@ -20,6 +20,7 @@ export const person = {
 
 export const nav = [
   { href: "/work", label: "Work" },
+  { href: "/experience", label: "Experience" },
   { href: "/speaking", label: "Speaking" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -27,19 +28,19 @@ export const nav = [
 
 export const secondaryNav = [
   { href: "/experience", label: "Experience" },
-  { href: "/direction", label: "Direction" },
+  { href: "/direction", label: "Internship interests" },
 ];
 
 export const intro =
-  "I'm a Digital Marketing Specialist, Educator and Speaker who has worked with both local and international brands across multiple industries to leverage the power of digital to achieve their goals. I've also spent hundreds of hours training creatives and entrepreneurs to use digital platforms to grow their brands and/or businesses. Graduate study now points that practice toward AI adoption and product marketing.";
+  "I’ve spent hundreds of hours teaching creatives and entrepreneurs across the Caribbean how to reach customers online. As a marketing manager in fintech, I’ve also stood at an expo booth explaining digital payments to business owners.";
 
 export const services = [
-  { name: "Brand Strategy" },
-  { name: "Digital Marketing Training" },
-  { name: "Digital Content Production" },
-  { name: "Book Me As A Speaker", href: "mailto:hello@iammoniquemcintosh.com?subject=Speaking%20enquiry" },
-  { name: "Book A Consultation Session", href: "https://tidycal.com/moniquemcintosh/15-minute-meeting" },
-  { name: "Marketing Shadow Consultancy" },
+  { name: "Brand strategy" },
+  { name: "Digital marketing training" },
+  { name: "Digital content production" },
+  { name: "Marketing shadow consultancy" },
+  { name: "Book me as a speaker", href: `mailto:${person.email}?subject=Speaking%20enquiry` },
+  { name: "Book a consultation", href: person.discovery },
 ];
 
 export const clients = [
@@ -50,6 +51,7 @@ export const clients = [
   "Jamaica Manufacturers and Exporters Association",
   "Sky Blue Transaction Solutions",
   "businesschic",
+  "Chic Digital",
   "Catapult Arts Grant",
   "Jamaica Technology and Digital Alliance",
   "L'Oréal",
@@ -67,19 +69,18 @@ export const clients = [
 export const metrics = [
   {
     figure: "2,500+",
-    label: "Creatives trained across the Caribbean in digital marketing and entrepreneurship programmes.",
-  },
-  {
-    figure: "329%",
-    label: "Of the LinkedIn engagement target for Red Stripe Corporate, with Instagram follower growth at 475% of the July 2021 goal.",
-  },
-  {
-    figure: "150%",
-    label: "Year-over-year increase in lead generation for Sky Blue Transactions, from organic marketing.",
+    label: "Creatives trained across the Caribbean",
+    slug: "digital-training",
   },
   {
     figure: "95%",
-    label: "Satisfaction on a Digital and AI Transformation course for 30 Caribbean hospitality owners.",
+    label: "Satisfaction with a digital and AI course for 30 hospitality owners",
+    slug: "digital-training",
+  },
+  {
+    figure: "150%+",
+    label: "Year-over-year growth in organic leads at Sky Blue Transactions",
+    slug: "marketing-a-payments-product",
   },
 ];
 
@@ -104,13 +105,13 @@ export const cases: CaseStudy[] = [
     client: "Red Stripe Corporate",
     period: "July 2021",
     figure: "329%",
-    figureLabel: "of the LinkedIn engagement KPI",
+    figureLabel: "of the LinkedIn engagement target",
     kicker: "Demand",
     title: "Red Stripe Corporate",
     summary:
       "Managed the brand’s digital marketing and beat the engagement targets the team was measured on.",
     result:
-      "LinkedIn engagement reached 329% of the KPI. New Instagram followers in July 2021 reached 475% of the goal.",
+      "LinkedIn engagement reached 329% of the target. New Instagram followers in July 2021 reached 475% of the goal.",
   },
   {
     slug: "jtda-rebrand",
@@ -134,7 +135,7 @@ export const cases: CaseStudy[] = [
     summary:
       "Marketing manager for this fintech, covering campaigns, merchant growth, and the company’s first Expo Jamaica booth.",
     result:
-      "Organic lead generation grew more than 150% year over year. Active merchants grew more than 50%. The Expo booth produced hundreds of qualified leads.",
+      "Our Expo Jamaica booth generated hundreds of qualified B2B leads. Across my marketing work at Sky Blue Transactions, organic leads grew more than 150% year over year and the number of active merchants grew more than 50% year over year.",
   },
   {
     slug: "kamila-brands",
@@ -160,20 +161,6 @@ export const cases: CaseStudy[] = [
     result: "Lead generation rose 70% from the consultation sessions.",
   },
   {
-    slug: "digital-training",
-    client: "HEART Trust NSTA, NCU, Kingston Creative and others",
-    period: "March 2020 — Present",
-    figure: "2,500+",
-    figureLabel: "creatives trained",
-    gallery: ["/images/workshop-classroom.jpg", "/images/school-assembly.jpg"],
-    kicker: "Training",
-    title: "Programmes people could use on Monday",
-    summary:
-      "Designed and taught digital marketing, digital entrepreneurship, and online sales for HEART Trust NSTA, Northern Caribbean University, Kingston Creative, and others. One student recorded a 1,000% increase in sales within three months of finishing the course.",
-    result:
-      "With Epic Transformation and the Caribbean Tourism Organization, co-developed a Digital and AI Transformation course for 30 Caribbean hospitality owners. Satisfaction was 95%. A social media marketing programme for Guardian Group sales representatives reached 98% satisfaction.",
-  },
-  {
     slug: "jmea-sponsorship",
     client: "Jamaica Manufacturers and Exporters Association",
     period: "2019",
@@ -189,13 +176,13 @@ export const cases: CaseStudy[] = [
     client: "Innov8tion Hub",
     period: "March 2025 — Present",
     figure: "Brand · Lead · Knowledge",
-    figureLabel: "one system, not three handoffs",
-    kicker: "Systems",
+    figureLabel: "Strategy, marketing and training",
+    kicker: "Entrepreneurship",
     title: "Innov8tion Hub",
     summary:
-      "Founder of a Kingston studio that groups the work as Brand, Lead, and Knowledge: positioning and websites, follow-up that matches how Caribbean businesses sell, and training so the team can run it. Published client stories include CapSol Advisory, Ashir Consulting, Sea Island Skin Care, and Kingston Creative’s CREATE & EARN workshop in Montego Bay.",
+      "I founded Innov8tion Hub in Kingston to help Caribbean businesses position their brands, build websites and follow up with prospective customers. I also train teams to manage the work themselves.",
     result:
-      "The public site describes the standard: copy written for referral, Instagram, and WhatsApp behavior, and AI used when it saves time.",
+      "Our published work includes CapSol Advisory, Ashir Consulting, Sea Island Skin Care and Kingston Creative’s CREATE & EARN workshop in Montego Bay.",
     href: person.hub,
     hrefLabel: "innov8tionhub.com",
   },
@@ -214,9 +201,9 @@ export const roles: Role[] = [
     title: "Founder and CEO",
     org: "Innov8tion Hub",
     points: [
-      "Strategy, websites, marketing, training, and AI support for Caribbean and diaspora businesses.",
-      "Social media marketing training for Guardian Group sales representatives, with 98% satisfaction.",
-      "Digital marketing and AI transformation training for hospitality owners, with the Caribbean Tourism Organization and Epic Transformation, at 95% satisfaction.",
+      "Co-developed a Digital and AI Transformation course for 30 Caribbean hospitality owners with Epic Transformation and the Caribbean Tourism Organization. Course satisfaction was 95%.",
+      "Trained Guardian Group sales representatives in social media marketing. The program earned a 98% satisfaction rating.",
+      "Advise Caribbean and diaspora businesses on brand strategy, websites, marketing and AI tools.",
     ],
   },
   {
@@ -224,9 +211,9 @@ export const roles: Role[] = [
     title: "Chief Strategy Officer",
     org: "CapSol Advisory Limited",
     points: [
-      "Caribbean expansion work, including grant funding from the Caribbean Development Bank. The project is in implementation.",
-      "Feasibility study for an international tourism operator considering Jamaica, covering competitive position across more than 15 regional operators, infrastructure, and financial projections.",
-      "Business plans that extend the firm past executive and financial coaching into a broader advisory offer.",
+      "Support Caribbean expansion through a project with grant funding from the Caribbean Development Bank.",
+      "Compared more than 15 regional operators and assessed infrastructure and financial projections for an international tourism operator considering Jamaica.",
+      "Develop business plans to expand the firm’s advisory services beyond executive and financial coaching.",
     ],
   },
   {
@@ -234,9 +221,9 @@ export const roles: Role[] = [
     title: "Director of Operations",
     org: "Epic Transformation Limited",
     points: [
-      "Operations for a digital transformation team: staffing, onboarding, training documentation, and delivery.",
-      "Employee satisfaction improved 25%. On-time project delivery rose 20 percentage points, to 70% year over year.",
-      "Used Asana for a live view of the work, and tightened cost control without dropping the quality bar.",
+      "Managed staffing, onboarding, training documentation and project delivery for a digital transformation team.",
+      "Employee satisfaction improved by 25%. On-time project delivery rose by 20 percentage points year over year, reaching 70%.",
+      "Used Asana to track project progress and managed delivery costs.",
     ],
   },
   {
@@ -244,9 +231,9 @@ export const roles: Role[] = [
     title: "Marketing Manager",
     org: "Sky Blue Transactions Limited",
     points: [
-      "Organic campaigns for this ecommerce fintech. Lead generation grew more than 150% year over year.",
-      "Active merchants grew more than 50% year over year.",
-      "First Expo Jamaica booth, with hundreds of qualified B2B leads.",
+      "Managed organic marketing campaigns for a payments company. Organic leads grew more than 150% year over year.",
+      "The number of active merchants grew more than 50% year over year.",
+      "Led the company’s first Expo Jamaica booth, which generated hundreds of qualified B2B leads.",
     ],
   },
   {
@@ -254,14 +241,14 @@ export const roles: Role[] = [
     title: "Digital marketer, trainer, and course developer",
     org: "Independent",
     points: [
-      "Courses for HEART Trust NSTA, Northern Caribbean University, Kingston Creative, and related programmes. More than 2,500 creatives trained.",
-      "Red Stripe Corporate digital marketing. Jamaica Technology and Digital Alliance rebrand. Client strategy, including Dr. Esther Zeledon.",
-      "Producer and host of Tech Time on Sun City 104.9 FM (2021–2022), also streamed on the Sun City app, and co-host of Digital Jamaica programming from 2020 to 2022.",
+      "Trained more than 2,500 creatives across the Caribbean through programs for HEART Trust NSTA, Northern Caribbean University, Kingston Creative and others.",
+      "Managed Red Stripe Corporate’s digital marketing, led the Jamaica Technology and Digital Alliance rebrand and advised clients including Dr. Esther Zeledon.",
+      "Produced and hosted Tech Time on Sun City 104.9 FM and the Sun City app (2021–2022). Co-hosted Digital Jamaica programming from 2020 to 2022.",
     ],
   },
   {
     dates: "2019 — 2021",
-    title: "Trainer, sponsor, and agency partner",
+    title: "Training, sponsorship and agency partnerships",
     org: "Selected earlier roles",
     points: [
       "Sponsorship Coordinator, Jamaica Manufacturers and Exporters Association (2019): 365% increase in cash sponsorship and 943% in in-kind contributions.",
@@ -273,8 +260,8 @@ export const roles: Role[] = [
 
 export const education = [
   {
-    years: "In progress, expected May 2028",
-    credential: "M.S. in Technical Communication",
+    years: `In progress · ${person.degreeStatus}`,
+    credential: person.degree,
     school: "North Carolina State University",
   },
   {
@@ -335,11 +322,11 @@ export const archiveSections: ListSection[] = [
       { name: "Testimonial from a hair stylist: social media training powered by Kingston Creative" },
       { name: "8-week Digital Entrepreneurship training for unemployed youth and entrepreneurs" },
       {
-        name: "Google Drive file from this page",
+        name: "Community outreach archive · Google Drive (1 of 2)",
         href: "https://drive.google.com/file/d/1PXnLXJz3SxHgBg2qNLL2kIJhRZ2oXnBJ/view?usp=sharing",
       },
       {
-        name: "Second Google Drive file from this page",
+        name: "Community outreach archive · Google Drive (2 of 2)",
         href: "https://drive.google.com/file/d/1t10YhCExvizCbEu8RGxc6qCVfJW9QvBA/view?usp=sharing",
       },
     ],
