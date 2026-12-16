@@ -1,33 +1,35 @@
 import type { Metadata } from "next";
+import { ArrowRightIcon } from "@/components/Icons";
+import { ContactForm } from "@/components/ContactForm";
 import { person } from "@/lib/content";
+import { siteCopy } from "@/lib/copy";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Monique McIntosh.",
+  description: `${siteCopy.contact.headline} ${siteCopy.contact.body}`,
 };
 
 export default function ContactPage() {
   return (
-    <div className="wrap">
-      <header className="page-hero">
-        <p className="kicker">Get in touch</p>
-        <h1>Send an email, or jump on a discovery call.</h1>
-        <p>
-          Want to get in touch? Send an email, or schedule a discovery call.
-          Regular updates are on social media. {person.degree},{" "}
-          {person.degreeStatus.toLowerCase()}.
-        </p>
+    <>
+      <header className="page-hero container">
+        <p className="eyebrow">Get in touch</p>
+        <h1>{siteCopy.contact.headline}</h1>
+        <p className="lede">{siteCopy.contact.body}</p>
       </header>
-      <div className="contact-grid">
+      <div className="container contact-grid">
         <div>
-          <a className="big" href={person.discovery}>
-            Schedule a free discovery call
-          </a>
-          <p>
-            <a href={`mailto:${person.email}`}>{person.email}</a>
+          <ContactForm />
+          <p className="contact-alt">
+            Or write to <a href={`mailto:${person.email}`}>{person.email}</a>, or{" "}
+            <a href={person.discovery}>schedule a free discovery call</a>.
           </p>
         </div>
         <ul className="contact-list">
+          <li>
+            <span>Email</span>
+            <a href={`mailto:${person.email}`}>{person.email}</a>
+          </li>
           <li>
             <span>Phone</span>
             <a href={person.phoneHref}>{person.phone}</a>
@@ -44,12 +46,17 @@ export default function ContactPage() {
             <span>TikTok</span>
             <a href={person.tiktok}>tiktok.com/@moonthego_</a>
           </li>
-          <li>
-            <span>Shadow consultancy</span>
-            <a href={person.shadow}>iammoniquemcintosh.com/shadow-consultancy</a>
-          </li>
         </ul>
       </div>
-    </div>
+      <section className="container cta-panel" aria-labelledby="call-title">
+        <div>
+          <h2 id="call-title">Prefer to talk it through?</h2>
+          <p>Book a free 15-minute conversation. Based in {person.location}.</p>
+        </div>
+        <a className="button" href={person.discovery}>
+          Book a 15-minute call <ArrowRightIcon />
+        </a>
+      </section>
+    </>
   );
 }

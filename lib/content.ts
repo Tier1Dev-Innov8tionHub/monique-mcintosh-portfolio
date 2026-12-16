@@ -1,10 +1,10 @@
 export const person = {
   name: "Monique McIntosh",
-  location: "Kingston, Jamaica",
+  location: "North Carolina",
   title: "Professional Digital Marketer, Freelance Marketing Consultant, Educator & Speaker",
   greeting: "Hi, I'm Monique!",
   degree: "M.S. Technical Communication, NC State",
-  degreeStatus: "In progress",
+  degreeStatus: "In progress, expected May 2028",
   email: "hello@iammoniquemcintosh.com",
   phone: "876 291 8819",
   phoneHref: "tel:+18762918819",
@@ -12,7 +12,6 @@ export const person = {
   instagram: "https://www.instagram.com/iam.moniquemcintosh/",
   tiktok: "https://www.tiktok.com/@moonthego_",
   discovery: "https://tidycal.com/moniquemcintosh/15-minute-meeting",
-  shadow: "https://iammoniquemcintosh.com/shadow-consultancy",
   hub: "https://www.innov8tionhub.com/",
   hubAbout: "https://www.innov8tionhub.com/about",
   hubEssay: "https://www.innov8tionhub.com/blog/why-i-started-innov8tion-hub",
@@ -21,21 +20,26 @@ export const person = {
 
 export const nav = [
   { href: "/work", label: "Work" },
-  { href: "/experience", label: "Experience" },
-  { href: "/direction", label: "Direction" },
+  { href: "/speaking", label: "Speaking" },
+  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
+
+export const secondaryNav = [
+  { href: "/experience", label: "Experience" },
+  { href: "/direction", label: "Direction" },
+];
+
+export const intro =
+  "I'm a Digital Marketing Specialist, Educator and Speaker who has worked with both local and international brands across multiple industries to leverage the power of digital to achieve their goals. I've also spent hundreds of hours training creatives and entrepreneurs to use digital platforms to grow their brands and/or businesses. Graduate study now points that practice toward AI adoption and product marketing.";
 
 export const services = [
   { name: "Brand Strategy" },
   { name: "Digital Marketing Training" },
   { name: "Digital Content Production" },
-  { name: "Book Me As A Speaker" },
-  { name: "Book A Consultation Session" },
-  {
-    name: "Marketing Shadow Consultancy",
-    href: "https://iammoniquemcintosh.com/shadow-consultancy",
-  },
+  { name: "Book Me As A Speaker", href: "mailto:hello@iammoniquemcintosh.com?subject=Speaking%20enquiry" },
+  { name: "Book A Consultation Session", href: "https://tidycal.com/moniquemcintosh/15-minute-meeting" },
+  { name: "Marketing Shadow Consultancy" },
 ];
 
 export const clients = [
@@ -80,6 +84,12 @@ export const metrics = [
 ];
 
 export type CaseStudy = {
+  slug: string;
+  client: string;
+  period?: string;
+  figure: string;
+  figureLabel: string;
+  gallery?: string[];
   kicker: string;
   title: string;
   summary: string;
@@ -90,6 +100,11 @@ export type CaseStudy = {
 
 export const cases: CaseStudy[] = [
   {
+    slug: "red-stripe",
+    client: "Red Stripe Corporate",
+    period: "July 2021",
+    figure: "329%",
+    figureLabel: "of the LinkedIn engagement KPI",
     kicker: "Demand",
     title: "Red Stripe Corporate",
     summary:
@@ -98,6 +113,10 @@ export const cases: CaseStudy[] = [
       "LinkedIn engagement reached 329% of the KPI. New Instagram followers in July 2021 reached 475% of the goal.",
   },
   {
+    slug: "jtda-rebrand",
+    client: "Jamaica Technology and Digital Alliance",
+    figure: "200%",
+    figureLabel: "engagement growth in six months",
     kicker: "Brand",
     title: "Jamaica Technology and Digital Alliance",
     summary:
@@ -105,6 +124,11 @@ export const cases: CaseStudy[] = [
     result: "Engagement rose 200% within six months.",
   },
   {
+    slug: "sky-blue-transactions",
+    client: "Sky Blue Transactions",
+    period: "January 2023 — November 2024",
+    figure: "150%+",
+    figureLabel: "year-over-year organic lead growth",
     kicker: "Product marketing",
     title: "Sky Blue Transactions",
     summary:
@@ -113,6 +137,11 @@ export const cases: CaseStudy[] = [
       "Organic lead generation grew more than 150% year over year. Active merchants grew more than 50%. The Expo booth produced hundreds of qualified leads.",
   },
   {
+    slug: "kamila-brands",
+    client: "Kamila's Kitchen and Kamila McDonald",
+    figure: "150%+",
+    figureLabel: "above attendance target",
+    gallery: ["/images/kamila-sushi.jpg", "/images/event-welcome.jpg", "/images/event-night.jpg"],
     kicker: "Partnerships",
     title: "Kamila McDonald and her brands",
     summary:
@@ -121,12 +150,22 @@ export const cases: CaseStudy[] = [
       "Sponsorships reached six- and seven-figure JMD deals. Attendance ran more than 150% above target, and the events generated millions in revenue.",
   },
   {
+    slug: "esther-zeledon",
+    client: "Dr. Esther Zeledon",
+    figure: "70%",
+    figureLabel: "lead generation lift from consultation",
     kicker: "Advisory",
     title: "Dr. Esther Zeledon",
     summary: "Digital marketing strategy and consultation for a client outside consumer brands.",
     result: "Lead generation rose 70% from the consultation sessions.",
   },
   {
+    slug: "digital-training",
+    client: "HEART Trust NSTA, NCU, Kingston Creative and others",
+    period: "March 2020 — Present",
+    figure: "2,500+",
+    figureLabel: "creatives trained",
+    gallery: ["/images/workshop-classroom.jpg", "/images/school-assembly.jpg"],
     kicker: "Training",
     title: "Programmes people could use on Monday",
     summary:
@@ -135,12 +174,22 @@ export const cases: CaseStudy[] = [
       "With Epic Transformation and the Caribbean Tourism Organization, co-developed a Digital and AI Transformation course for 30 Caribbean hospitality owners. Satisfaction was 95%. A social media marketing programme for Guardian Group sales representatives reached 98% satisfaction.",
   },
   {
+    slug: "jmea-sponsorship",
+    client: "Jamaica Manufacturers and Exporters Association",
+    period: "2019",
+    figure: "365%",
+    figureLabel: "rise in cash sponsorship",
     kicker: "Sponsorship",
     title: "Jamaica Manufacturers and Exporters Association",
     summary: "Designed and sold the sponsorship plan for the association.",
     result: "Cash sponsorship rose 365%. In-kind contributions rose 943%.",
   },
   {
+    slug: "innov8tion-hub",
+    client: "Innov8tion Hub",
+    period: "March 2025 — Present",
+    figure: "Brand · Lead · Knowledge",
+    figureLabel: "one system, not three handoffs",
     kicker: "Systems",
     title: "Innov8tion Hub",
     summary:
@@ -224,14 +273,14 @@ export const roles: Role[] = [
 
 export const education = [
   {
-    years: "In progress",
+    years: "In progress, expected May 2028",
     credential: "M.S. in Technical Communication",
     school: "North Carolina State University",
   },
   {
-    years: "2015",
-    credential: "B.A. in Integrated Marketing Communications, First Class Honours",
-    school: "The University of the West Indies",
+    years: "2023",
+    credential: "Fundamentals of Sales Management",
+    school: "TGL Group",
   },
   {
     years: "2019",
@@ -239,9 +288,9 @@ export const education = [
     school: "Digital Marketing Institute",
   },
   {
-    years: "2023",
-    credential: "Fundamentals of Sales Management",
-    school: "TGL Group",
+    years: "2015",
+    credential: "B.A. in Integrated Marketing Communications, First Class Honours",
+    school: "The University of the West Indies",
   },
 ];
 
@@ -250,3 +299,60 @@ export const quote = {
   name: "Jarrod Best-Mitchell",
   role: "Business consultant, on a social selling workshop in Jamaica",
 };
+
+export type ListItem = { name: string; type?: string; href?: string };
+export type ListSection = { title: string; items: ListItem[] };
+
+export const speakingExtras: ListItem[] = [
+  { type: "Mentorship", name: "Amplified Mentorship, powered by Red Stripe Corporate, 2023" },
+  { type: "Talk", name: "Royal Optimist Club of Kingston — Let’s Talk: Digital Income Hacking, 26 October 2021" },
+  { type: "Lunch & learn", name: "Innovation Hub Lunch & Learn — Power Your Creative Business, 13 January 2021" },
+  { type: "Talk", name: "Rotaract — From Day to Vision: Finding Your Place in a Digital Space" },
+  { type: "Recording", name: "Speaking feature on YouTube", href: "https://www.youtube.com/watch?v=FnoeTKZHyYU&t=34s" },
+  { type: "Recording", name: "Speaking feature on Google Drive", href: "https://drive.google.com/file/d/1ldARr2AjLV-ku6QGXOR_aXSEC3kDrcxE/view?usp=sharing" },
+  { type: "Recording", name: "Interview recording on YouTube", href: "https://www.youtube.com/watch?v=Jf0q0BDIe_s&t=329s" },
+  { type: "Recording", name: "Second interview recording on YouTube", href: "https://www.youtube.com/watch?v=7UxCgLB_b3Y" },
+];
+
+export const archiveSections: ListSection[] = [
+  {
+    title: "Digital training",
+    items: [
+      {
+        name: "Digital Creative Training — Digital Marketing for Creatives. Host: Jacqui Passley. Facilitator: Monique McIntosh. With Catapult Arts Grant, Kingston Creative, and Fresh Milk.",
+        href: "https://youtu.be/aLBHCddsmkg",
+      },
+      { name: "Introduction to Digital PR" },
+      { name: "Digital Entrepreneurship" },
+      { name: "Social Media Marketing for Creatives" },
+    ],
+  },
+  {
+    title: "Community outreach",
+    items: [
+      { name: "Recap from Kingston Creative social media training in Greenwich Town, Downtown Kingston" },
+      { name: "Testimonial from a graphic designer: social media training powered by Kingston Creative" },
+      { name: "Testimonial from a hair stylist: social media training powered by Kingston Creative" },
+      { name: "8-week Digital Entrepreneurship training for unemployed youth and entrepreneurs" },
+      {
+        name: "Google Drive file from this page",
+        href: "https://drive.google.com/file/d/1PXnLXJz3SxHgBg2qNLL2kIJhRZ2oXnBJ/view?usp=sharing",
+      },
+      {
+        name: "Second Google Drive file from this page",
+        href: "https://drive.google.com/file/d/1t10YhCExvizCbEu8RGxc6qCVfJW9QvBA/view?usp=sharing",
+      },
+    ],
+  },
+  {
+    title: "Client features",
+    items: [
+      { name: "Epic Transformation Ltd: Women in Leadership Brunch n Learn event recap" },
+      { name: "Epic Transformation Ltd: International Women’s Month recap" },
+      { name: "Red Stripe Corporate: social media management, content samples" },
+      { name: "Kamila’s Kitchen: Move on the Mountain, 25 June 2022, Skyline Drive, and sushi bar content" },
+      { name: "Red Stripe Corporate: Beer Love Season 2, production assistant" },
+      { name: "eZeePayments: Expo Jamaica 2023" },
+    ],
+  },
+];

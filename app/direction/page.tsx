@@ -5,23 +5,24 @@ import { person } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Direction",
   description:
-    "How Monique McIntosh’s marketing and training work points toward AI adoption and product marketing.",
+    "How Monique McIntosh’s marketing and training work points toward a Summer 2027 internship in AI adoption and product marketing.",
 };
 
 export default function DirectionPage() {
   return (
-    <div className="wrap">
-      <header className="page-hero">
-        <p className="kicker">For hiring managers</p>
+    <>
+      <header className="page-hero container">
+        <p className="eyebrow">For internship teams</p>
         <h1>From campaigns and classrooms to adoption.</h1>
-        <p>
-          The graduate degree is in technical communication at NC State, and it
-          is still in progress. The roles she is aiming toward sit next to work
-          she has already done: product marketing, and helping teams adopt AI
-          without the work stopping at a demo.
+        <p className="lede">
+          The graduate degree is in technical communication at NC State, in
+          progress and expected in May 2028. She is looking for an internship
+          for Summer 2027 while she completes it. The internship sits next to
+          work she has already done: product marketing, and helping teams adopt
+          AI without the work stopping at a demo.
         </p>
       </header>
-      <div className="direction">
+      <div className="container direction">
         <article>
           <h2>Product marketing</h2>
           <p>
@@ -60,17 +61,18 @@ export default function DirectionPage() {
           </p>
         </article>
         <article>
-          <h2>A useful seat</h2>
+          <h2>A Summer 2027 internship</h2>
           <p>
-            Product marketing, enablement, or AI adoption inside a company that
-            needs both the story and the practice. She is based in Kingston and
-            is in graduate school now.{" "}
+            An internship in product marketing, enablement, or AI adoption with
+            a team that needs both the story and the practice, in Summer 2027.
+            She is based in North Carolina and is completing the M.S. in
+            Technical Communication, expected May 2028.{" "}
             <Link href="/contact">Start with a note</Link>
             {", or read "}
             <a href={person.hubEssay}>why she started Innov8tion Hub</a>.
           </p>
         </article>
       </div>
-    </div>
+    </>
   );
 }

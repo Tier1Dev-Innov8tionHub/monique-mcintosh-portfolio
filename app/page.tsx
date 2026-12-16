@@ -1,111 +1,145 @@
+import Image from "next/image";
 import Link from "next/link";
-import { person, quote, services } from "@/lib/content";
+import { ClosingCta } from "@/components/ClosingCta";
+import { ArrowRightIcon, MailIcon } from "@/components/Icons";
+import { ListRows } from "@/components/ListRows";
+import { Reveal } from "@/components/Reveal";
+import { WorkCard } from "@/components/WorkCard";
+import { person, quote } from "@/lib/content";
+import { siteCopy, speakingItems } from "@/lib/copy";
+import { selectedWork } from "@/lib/work";
 
 export default function HomePage() {
+  const { hero, focus, work, speaking, organizations } = siteCopy;
   return (
     <>
-      <section className="wrap hero">
-        <p className="kicker">
-          <span>{person.degree}</span>
-          <span>{person.degreeStatus}</span>
-          <span>{person.location}</span>
-        </p>
-        <h1>{person.greeting}</h1>
-        <p className="lede">{person.title}.</p>
-        <p className="lede">
-          I&apos;m a Digital Marketing Specialist, Educator and Speaker who has
-          worked with both local and international brands across multiple
-          industries to leverage the power of digital to achieve their goals.
-          I&apos;ve also spent hundreds of hours training creatives and
-          entrepreneurs to use digital platforms to grow their brands and/or
-          businesses. Graduate study now points that practice toward AI
-          adoption and product marketing.
-        </p>
-        <div className="hero-actions">
-          <a className="button" href={person.discovery}>
-            Book a free 15-minute discovery call
-          </a>
-          <Link className="button-quiet" href="/work">
-            Selected proof
-          </Link>
-        </div>
-      </section>
-
-      <section className="wrap section">
-        <div className="section-head">
-          <h2>Services offered</h2>
-        </div>
-        <p className="lede">Here&apos;s how we can work together.</p>
-        <div className="cards">
-          {services.map((item) =>
-            item.href ? (
-              <a className="card" href={item.href} key={item.name}>
-                <h3>{item.name}</h3>
+      <section className="hero on-navy">
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <p className="status">
+              <span className="status-dot" aria-hidden="true" />
+              {hero.status}
+            </p>
+            <h1>{hero.headline}</h1>
+            <p className="lede">{hero.sub}</p>
+            <p className="lede lede-soft">{hero.degreeLine}</p>
+            <div className="hero-actions">
+              <a className="button" href={`mailto:${person.email}`}>
+                {hero.primaryCta} <MailIcon />
               </a>
-            ) : (
-              <article className="card" key={item.name}>
-                <h3>{item.name}</h3>
-              </article>
-            ),
-          )}
+              <Link className="button button-outline" href="/work">
+                {hero.secondaryCta} <ArrowRightIcon />
+              </Link>
+            </div>
+          </div>
+          <div className="hero-portrait">
+            <div className="portrait-panel">
+              <Image
+                src="/images/monique-cutout.webp"
+                alt="Monique McIntosh holding a phone"
+                fill
+                priority
+                sizes="(min-width: 1024px) 440px, 90vw"
+              />
+            </div>
+            <p className="portrait-tag">
+              <span>Digital strategist</span>
+              <span>Educator</span>
+              <span>Speaker</span>
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="wrap split">
-        <article className="panel">
-          <h2>What the record shows</h2>
-          <p>
-            More than a decade from customer service at First Global Bank into
-            brand, demand, and classrooms. Clients and partners include Red
-            Stripe, Sky Blue Transactions, HEART Trust NSTA, Kingston Creative,
-            and CapSol Advisory.
-          </p>
-          <p>
-            She founded{" "}
-            <a href={person.hub}>Innov8tion Hub</a>, which treats brand,
-            follow-up, and training as one system rather than three handoffs.
-          </p>
-        </article>
-        <article className="panel moss">
-          <h2>What to hire next</h2>
-          <ul>
-            <li>Product marketing: positioning, offers, and the path to a conversation.</li>
-            <li>AI adoption: training and operating habits, not a tool tour.</li>
-            <li>Technical communication: the NC State degree, still in progress, is the craft of making specialized work usable.</li>
-          </ul>
-        </article>
-      </section>
-
-      <section className="wrap section">
-        <div className="section-head">
-          <h2>From the site</h2>
-          <Link href="/work">Speaking, training, and clients</Link>
-        </div>
-        <div className="cards">
-          <Link className="card" href="/work">
-            <small>Speaking</small>
-            <h3>Panels, webinars, and school talks</h3>
-            <p>Woman Up, Amplify Studios, JTDA Biztech, LIAJA, and PR Etc.</p>
-          </Link>
-          <Link className="card" href="/work">
-            <small>Training</small>
-            <h3>Digital Creative Training</h3>
-            <p>Digital Marketing for Creatives with Catapult, Kingston Creative, and Fresh Milk. Facilitator: Monique McIntosh.</p>
-          </Link>
-          <Link className="card" href="/work">
-            <small>Clients</small>
-            <h3>Brands already on the record</h3>
-            <p>Red Stripe, L&apos;Oréal, Kamila&apos;s Kitchen, Sky Blue, HEART NSTA, and others.</p>
-          </Link>
+      <section className="section focus" id="focus" aria-labelledby="focus-title">
+        <div className="container">
+          <h2 id="focus-title" className="statement">
+            {focus.statement}
+          </h2>
+          <div className="help-grid">
+            {focus.areas.map((area, i) => (
+              <Reveal key={area.title} delay={i * 80}>
+                <article className="help-card help-card-static">
+                  <span className="help-kicker">Focus area 0{i + 1}</span>
+                  <h3>{area.title}</h3>
+                  <p className="help-tagline">{area.tagline}</p>
+                  <ul className="points">
+                    {area.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      <figure className="wrap quote">
-        <p>“{quote.text}”</p>
-        <footer>
-          {quote.name}, {quote.role}
-        </footer>
-      </figure>
+      <section className="section" aria-labelledby="work-title">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <h2 id="work-title">{work.title}</h2>
+              <p className="section-intro">{work.intro}</p>
+            </div>
+            <Link className="text-link" href="/work">
+              All work <ArrowRightIcon />
+            </Link>
+          </div>
+          <div className="work-list">
+            {selectedWork.map((item, i) => (
+              <WorkCard key={item.slug} item={item} index={i} total={selectedWork.length} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="on-navy section speaking-section" id="speaking" aria-labelledby="speaking-title">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <h2 id="speaking-title">{speaking.title}</h2>
+              <p className="section-intro">{speaking.intro}</p>
+            </div>
+            <Link className="text-link" href="/speaking">
+              More speaking <ArrowRightIcon />
+            </Link>
+          </div>
+          <div className="three-col">
+            {speaking.groups.map((g) => (
+              <div key={g.title}>
+                <h3 className="col-title">{g.title}</h3>
+                <ListRows items={speakingItems(g.items)} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section orgs" aria-labelledby="orgs-title">
+        <div className="container orgs-grid">
+          <div>
+            <h2 id="orgs-title">{organizations.title}</h2>
+            <p className="section-intro">{organizations.intro}</p>
+            <ul className="org-list">
+              {organizations.names.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </div>
+          <Reveal>
+            <figure className="testimonial">
+              <span className="help-kicker">Testimonial</span>
+              <blockquote>“{quote.text}”</blockquote>
+              <figcaption>
+                {quote.name}, {quote.role}
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
+      </section>
+
+      <ClosingCta />
     </>
   );
 }
