@@ -1,33 +1,35 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { ContactForm } from "@/components/ContactForm";
 import { person } from "@/lib/content";
+import { siteCopy } from "@/lib/copy";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Monique McIntosh.",
+  description: `${siteCopy.contact.headline} ${siteCopy.contact.body}`,
 };
 
 export default function ContactPage() {
   return (
-    <div className="wrap">
-      <header className="page-hero">
-        <p className="kicker">Get in touch</p>
-        <h1>Send an email, or jump on a discovery call.</h1>
-        <p>
-          Want to get in touch? Send an email, or schedule a discovery call.
-          Regular updates are on social media. {person.degree},{" "}
-          {person.degreeStatus.toLowerCase()}.
-        </p>
+    <>
+      <header className="page-hero container">
+        <p className="eyebrow">Get in touch</p>
+        <h1>{siteCopy.contact.headline}</h1>
+        <p className="lede">{siteCopy.contact.body}</p>
       </header>
-      <div className="contact-grid">
+      <div className="container contact-grid">
         <div>
-          <a className="big" href={person.discovery}>
-            Schedule a free discovery call
-          </a>
-          <p>
-            <a href={`mailto:${person.email}`}>{person.email}</a>
+          <ContactForm />
+          <p className="contact-alt">
+            Or write to <a href={`mailto:${person.email}`}>{person.email}</a>, or{" "}
+            <a href={person.discovery}>schedule a free discovery call</a>.
           </p>
         </div>
         <ul className="contact-list">
+          <li>
+            <span>Email</span>
+            <a href={`mailto:${person.email}`}>{person.email}</a>
+          </li>
           <li>
             <span>Phone</span>
             <a href={person.phoneHref}>{person.phone}</a>
@@ -50,6 +52,16 @@ export default function ContactPage() {
           </li>
         </ul>
       </div>
-    </div>
+      <div className="container band">
+        <Image
+          src="/images/kingston-sunset.jpg"
+          alt="Kingston at sunset, seen from the hills"
+          fill
+          sizes="100vw"
+          style={{ objectFit: "cover", objectPosition: "50% 45%" }}
+        />
+        <p className="band-caption">{siteCopy.contact.footer}</p>
+      </div>
+    </>
   );
 }

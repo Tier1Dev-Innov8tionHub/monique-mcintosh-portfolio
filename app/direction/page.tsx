@@ -10,18 +10,18 @@ export const metadata: Metadata = {
 
 export default function DirectionPage() {
   return (
-    <div className="wrap">
-      <header className="page-hero">
-        <p className="kicker">For hiring managers</p>
+    <>
+      <header className="page-hero container">
+        <p className="eyebrow">For hiring managers</p>
         <h1>From campaigns and classrooms to adoption.</h1>
-        <p>
+        <p className="lede">
           The graduate degree is in technical communication at NC State, and it
           is still in progress. The roles she is aiming toward sit next to work
           she has already done: product marketing, and helping teams adopt AI
           without the work stopping at a demo.
         </p>
       </header>
-      <div className="direction">
+      <div className="container direction">
         <article>
           <h2>Product marketing</h2>
           <p>
@@ -71,6 +71,6 @@ export default function DirectionPage() {
           </p>
         </article>
       </div>
-    </div>
+    </>
   );
 }
