@@ -8,6 +8,7 @@ import "./globals.css";
 
 const display = Newsreader({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
   axes: ["opsz"],
@@ -20,16 +21,18 @@ const body = Albert_Sans({
   fallback: ["Segoe UI", "system-ui", "Helvetica", "Arial", "sans-serif"],
 });
 
+const description = `Monique McIntosh is pursuing an ${person.degree} at NC State and seeking a ${siteCopy.hero.internship} ${siteCopy.hero.focus}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://monique-mcintosh-portfolio.vercel.app"),
   title: {
     default: `${person.name} · ${siteCopy.tagline}`,
     template: `%s · ${person.name}`,
   },
-  description: `${siteCopy.hero.sub} ${siteCopy.hero.status}. Based in ${person.location}.`,
+  description,
   openGraph: {
     title: `${person.name} · ${siteCopy.tagline}`,
-    description: `${siteCopy.hero.status}. Based in ${person.location}.`,
+    description,
     type: "website",
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${person.name}, ${siteCopy.tagline}` }],
   },
@@ -42,8 +45,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafcfc" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a1624" },
+    { media: "(prefers-color-scheme: light)", color: "#fffcf6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d2228" },
   ],
 };
 

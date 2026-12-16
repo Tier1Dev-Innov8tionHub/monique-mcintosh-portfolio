@@ -1,78 +1,77 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ClosingCta } from "@/components/ClosingCta";
-import { ArrowRightIcon, MailIcon } from "@/components/Icons";
-import { ListRows } from "@/components/ListRows";
-import { Reveal } from "@/components/Reveal";
+import { ArrowRightIcon, DegreeIcon, MailIcon, StarIcon } from "@/components/Icons";
 import { WorkCard } from "@/components/WorkCard";
-import { person, quote } from "@/lib/content";
-import { siteCopy, speakingItems } from "@/lib/copy";
+import { metrics, person, quote } from "@/lib/content";
+import { siteCopy } from "@/lib/copy";
 import { selectedWork } from "@/lib/work";
 
 export default function HomePage() {
-  const { hero, focus, work, speaking, organizations } = siteCopy;
+  const { hero, work, speaking } = siteCopy;
   return (
     <>
-      <section className="hero on-navy">
+      <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <p className="status">
-              <span className="status-dot" aria-hidden="true" />
-              {hero.status}
+            <h1>
+              I help people put{" "}
+              <em>
+                new tools to work.
+                <svg viewBox="0 0 220 20" aria-hidden="true">
+                  <path d="M3 16Q96 -5 217 10Q116 7 32 18" />
+                </svg>
+              </em>
+            </h1>
+            <p className="lede">
+              {hero.intro} <Link href="/direction">{hero.internship}</Link> {hero.focus}
             </p>
-            <h1>{hero.headline}</h1>
-            <p className="lede">{hero.sub}</p>
-            <p className="lede lede-soft">{hero.degreeLine}</p>
+            <div className="degree">
+              <DegreeIcon width={28} height={28} />
+              <p>
+                <strong>{person.degree}</strong>
+                NC State University <span>·</span> {person.degreeStatus}
+              </p>
+            </div>
             <div className="hero-actions">
-              <a className="button" href={`mailto:${person.email}`}>
-                {hero.primaryCta} <MailIcon />
-              </a>
-              <Link className="button button-outline" href="/work">
-                {hero.secondaryCta} <ArrowRightIcon />
+              <Link className="button" href="/work">
+                View my work <ArrowRightIcon />
               </Link>
+              <a className="button button-outline" href={`mailto:${person.email}`}>
+                <MailIcon /> Email me
+              </a>
             </div>
           </div>
           <div className="hero-portrait">
+            <StarIcon className="portrait-star" />
+            <StarIcon className="portrait-star-small" />
+            <svg className="portrait-rays" viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M32 61 4 57M42 41 10 14M61 31 56 4" />
+            </svg>
             <div className="portrait-panel">
               <Image
                 src="/images/monique-cutout.webp"
                 alt="Monique McIntosh holding a phone"
                 fill
                 priority
-                sizes="(min-width: 1024px) 440px, 90vw"
+                sizes="(min-width: 1280px) 500px, (min-width: 760px) 40vw, 75vw"
               />
             </div>
-            <p className="portrait-tag">
-              <span>Digital strategist</span>
-              <span>Educator</span>
-              <span>Speaker</span>
-            </p>
           </div>
         </div>
       </section>
 
-      <section className="section focus" id="focus" aria-labelledby="focus-title">
-        <div className="container">
-          <h2 id="focus-title" className="statement">
-            {focus.statement}
-          </h2>
-          <div className="help-grid">
-            {focus.areas.map((area, i) => (
-              <Reveal key={area.title} delay={i * 80}>
-                <article className="help-card help-card-static">
-                  <span className="help-kicker">Focus area 0{i + 1}</span>
-                  <h3>{area.title}</h3>
-                  <p className="help-tagline">{area.tagline}</p>
-                  <ul className="points">
-                    {area.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+      <section className="results" aria-label="Career highlights">
+        <ul className="container metrics">
+          {metrics.map(({ figure, label, slug }) => (
+            <li key={figure}>
+              <Link className="metric" href={`/work/${slug}`}>
+                <strong>{figure}</strong>
+                <span>{label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="section" aria-labelledby="work-title">
@@ -80,62 +79,36 @@ export default function HomePage() {
           <div className="section-head">
             <div>
               <h2 id="work-title">{work.title}</h2>
-              <p className="section-intro">{work.intro}</p>
             </div>
             <Link className="text-link" href="/work">
               All work <ArrowRightIcon />
             </Link>
           </div>
           <div className="work-list">
-            {selectedWork.map((item, i) => (
-              <WorkCard key={item.slug} item={item} index={i} total={selectedWork.length} />
+            {selectedWork.map((item) => (
+              <WorkCard key={item.slug} item={item} />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="on-navy section speaking-section" id="speaking" aria-labelledby="speaking-title">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <h2 id="speaking-title">{speaking.title}</h2>
-              <p className="section-intro">{speaking.intro}</p>
-            </div>
+      <section className="section section-tint" id="speaking" aria-labelledby="speaking-title">
+        <div className="container teaching">
+          <Image src="/images/workshop-classroom.jpg" width={406} height={720} alt="Monique teaching a social media workshop" />
+          <div>
+            <h2 id="speaking-title">{speaking.title}</h2>
+            <p className="section-intro">{speaking.intro}</p>
+            <p className="section-intro">In Kingston, I used local creators’ work to show artists and business owners how to choose a social channel for their audience.</p>
             <Link className="text-link" href="/speaking">
-              More speaking <ArrowRightIcon />
+              Talks and workshops <ArrowRightIcon />
             </Link>
           </div>
-          <div className="three-col">
-            {speaking.groups.map((g) => (
-              <div key={g.title}>
-                <h3 className="col-title">{g.title}</h3>
-                <ListRows items={speakingItems(g.items)} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section orgs" aria-labelledby="orgs-title">
-        <div className="container orgs-grid">
-          <div>
-            <h2 id="orgs-title">{organizations.title}</h2>
-            <p className="section-intro">{organizations.intro}</p>
-            <ul className="org-list">
-              {organizations.names.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-          </div>
-          <Reveal>
-            <figure className="testimonial">
-              <span className="help-kicker">Testimonial</span>
-              <blockquote>“{quote.text}”</blockquote>
-              <figcaption>
-                {quote.name}, {quote.role}
-              </figcaption>
-            </figure>
-          </Reveal>
+          <figure className="quote">
+            <blockquote>“{quote.text}”</blockquote>
+            <figcaption>
+              {quote.name}, {quote.role}
+            </figcaption>
+          </figure>
         </div>
       </section>
 

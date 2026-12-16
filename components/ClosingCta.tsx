@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { person } from "@/lib/content";
 import { siteCopy } from "@/lib/copy";
 import { ArrowRightIcon, MailIcon } from "./Icons";
@@ -5,7 +6,6 @@ import { ArrowRightIcon, MailIcon } from "./Icons";
 const speakingCta = {
   headline: "Looking for a speaker or workshop facilitator?",
   body: "Keynotes, panels, workshops and trainings on digital marketing and AI adoption. Tell me about your audience and your date.",
-  cta: "Book Monique to speak",
   subject: "Speaking enquiry",
 };
 
@@ -14,7 +14,6 @@ export function ClosingCta({ variant = "default" }: { variant?: "default" | "spe
   const isSpeaking = variant === "speaking";
   const headline = isSpeaking ? speakingCta.headline : c.headline;
   const body = isSpeaking ? speakingCta.body : c.body;
-  const cta = isSpeaking ? speakingCta.cta : c.cta;
   const href = isSpeaking
     ? `mailto:${person.email}?subject=${encodeURIComponent(speakingCta.subject)}`
     : `mailto:${person.email}`;
@@ -27,9 +26,11 @@ export function ClosingCta({ variant = "default" }: { variant?: "default" | "spe
           <a className="button button-light" href={href}>
             <MailIcon /> {person.email}
           </a>
-          <a className="closing-link" href={href}>
-            {cta} <ArrowRightIcon />
-          </a>
+          {isSpeaking ? (
+            <Link className="closing-link" href="/contact">More ways to connect <ArrowRightIcon /></Link>
+          ) : (
+            <a className="closing-link" href={person.linkedin}>Connect on LinkedIn <ArrowRightIcon /></a>
+          )}
         </div>
       </div>
     </section>

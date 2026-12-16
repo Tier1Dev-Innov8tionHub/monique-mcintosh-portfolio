@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ClosingCta } from "@/components/ClosingCta";
 import { ListRows } from "@/components/ListRows";
-import { Reveal } from "@/components/Reveal";
+import { ArrowRightIcon } from "@/components/Icons";
 import { WorkCard } from "@/components/WorkCard";
-import { archiveSections, clients, metrics } from "@/lib/content";
+import { archiveSections, clients } from "@/lib/content";
 import { siteCopy } from "@/lib/copy";
 import { recordWork, selectedWork } from "@/lib/work";
 
@@ -25,8 +25,8 @@ export default function WorkPage() {
       <section className="section container" aria-labelledby="selected-title">
         <h2 id="selected-title" className="sr-only">Selected work</h2>
         <div className="work-list">
-          {selectedWork.map((item, i) => (
-            <WorkCard key={item.slug} item={item} index={i} total={selectedWork.length} />
+          {selectedWork.map((item) => (
+            <WorkCard key={item.slug} item={item} />
           ))}
         </div>
       </section>
@@ -34,21 +34,18 @@ export default function WorkPage() {
       <section className="section-tint section">
         <div className="container">
           <div className="section-head">
-            <h2>More from the record</h2>
-          </div>
-          <div className="metrics">
-            {metrics.map((m) => (
-              <Reveal key={m.figure}>
-                <div className="metric">
-                  <strong>{m.figure}</strong>
-                  <p>{m.label}</p>
-                </div>
-              </Reveal>
-            ))}
+            <h2>More projects</h2>
           </div>
           <div className="work-grid">
-            {recordWork.map((item, i) => (
-              <WorkCard key={item.slug} item={item} index={i} total={recordWork.length} />
+            {recordWork.map((item) => (
+              <Link className="row" href={`/work/${item.slug}`} key={item.slug}>
+                <span className="row-text">
+                  <span className="row-type">{item.category}</span>
+                  <span className="row-title">{item.title}</span>
+                  <span className="row-sub">{item.figure} {item.figureLabel}</span>
+                </span>
+                <ArrowRightIcon className="row-arrow" />
+              </Link>
             ))}
           </div>
         </div>

@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ClosingCta } from "@/components/ClosingCta";
+import { ArrowRightIcon } from "@/components/Icons";
 import { education, roles } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -11,12 +14,13 @@ export default function ExperiencePage() {
     <>
       <header className="page-hero container">
         <p className="eyebrow">Experience</p>
-        <h1>Marketing, classrooms, and the operating side.</h1>
+        <h1>Marketing, training and operations</h1>
         <p className="lede">
-          Recent roles overlap on purpose: strategy at CapSol, the studio she
-          founded, and a stretch running operations inside a digital
-          transformation team.
+          I’ve managed marketing for a payments company, developed courses for Caribbean
+          entrepreneurs and led operations at a digital transformation firm. I’m now pursuing
+          an M.S. in Technical Communication at NC State, with graduation expected in May 2028.
         </p>
+        <Link className="text-link" href="/direction">Summer 2027 internship interests <ArrowRightIcon /></Link>
       </header>
       <div className="container">
       {roles.map((role) => (
@@ -34,7 +38,7 @@ export default function ExperiencePage() {
         </article>
       ))}
       </div>
-      <header className="container section-head">
+      <header className="container section-head education-heading">
         <h2>Education</h2>
       </header>
       <div className="container edu">
@@ -48,6 +52,7 @@ export default function ExperiencePage() {
           </article>
         ))}
       </div>
+      <ClosingCta />
     </>
   );
 }

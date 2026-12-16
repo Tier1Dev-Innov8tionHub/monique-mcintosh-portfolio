@@ -19,6 +19,16 @@ export const MailIcon = (p: SVGProps<SVGSVGElement>) => (
     <path d="m3 7 9 6 9-6" />
   </svg>
 );
+export const DegreeIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7" />
+  </svg>
+);
+export const StarIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p} stroke="none" fill="currentColor">
+    <path d="M12 0C13 8.5 15.5 11 24 12 15.5 13 13 15.5 12 24 11 15.5 8.5 13 0 12 8.5 11 11 8.5 12 0Z" />
+  </svg>
+);
 export const ArrowRightIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base} {...p}>
     <path d="M5 12h14M13 6l6 6-6 6" />

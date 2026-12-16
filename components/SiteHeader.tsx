@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav, person } from "@/lib/content";
+import { ArrowUpRightIcon, StarIcon } from "./Icons";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteHeader() {
@@ -12,14 +12,10 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container header-inner">
         <Link className="brand" href="/">
-          <Image
-            className="brand-avatar"
-            src="/images/monique-cutout.webp"
-            alt=""
-            width={44}
-            height={44}
-            priority
-          />
+          <span className="brand-mark">
+            <StarIcon width={32} height={32} />
+            <StarIcon width={14} height={14} />
+          </span>
           <span className="brand-text">
             <span className="brand-name">{person.name}</span>
             <span className="brand-sub">{person.location}</span>
@@ -34,6 +30,7 @@ export function SiteHeader() {
                 aria-current={path === item.href || path.startsWith(`${item.href}/`) ? "page" : undefined}
               >
                 {item.label}
+                {item.href === "/contact" && <ArrowUpRightIcon width={16} height={16} />}
               </Link>
             ))}
           </nav>

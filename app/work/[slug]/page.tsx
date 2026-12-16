@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const item = findWork(slug);
   if (!item) return {};
-  return { title: item.title, description: item.blocks[1]?.text ?? item.lede };
+  return { title: item.title, description: item.lede };
 }
 
 export default async function WorkDetail({ params }: { params: Promise<Params> }) {
@@ -28,9 +28,9 @@ export default async function WorkDetail({ params }: { params: Promise<Params> }
   const next = allWork[(idx + 1) % allWork.length];
   const hasGallery = Boolean(item.gallery && item.gallery.length > 0);
   const meta: { label: string; value: string }[] = [];
-  if (item.client) meta.push({ label: "Client", value: item.client });
+  if (item.client && item.client !== item.title) meta.push({ label: "Client", value: item.client });
   if (item.period) meta.push({ label: "Period", value: item.period });
-  meta.push({ label: "Headline", value: `${item.figure} · ${item.figureLabel}` });
+  if (hasGallery) meta.push({ label: "Highlight", value: `${item.figure} · ${item.figureLabel}` });
 
   return (
     <>
@@ -39,22 +39,22 @@ export default async function WorkDetail({ params }: { params: Promise<Params> }
           <Link className="back-link" href="/work">
             <ArrowLeftIcon width={16} height={16} /> Back to all work
           </Link>
-          <p className="work-meta">
-            <span className="work-client">{item.source === "selected" ? "Selected work" : "From the record"}</span>
-          </p>
+          <p className="eyebrow">{item.category}</p>
           <h1>{item.title}</h1>
           {item.role && <p className="lede">{item.role}</p>}
-          <dl className="meta-grid">
-            {meta.map((m) => (
-              <div key={m.label}>
-                <dt>{m.label}</dt>
-                <dd>{m.value}</dd>
-              </div>
-            ))}
-          </dl>
+          {meta.length > 0 && (
+            <dl className="meta-grid">
+              {meta.map((m) => (
+                <div key={m.label}>
+                  <dt>{m.label}</dt>
+                  <dd>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
 
-        <div className="container case-body">
+        <div className={`container case-body${hasGallery ? "" : " illustrated"}`}>
           {!hasGallery && (
             <div className="case-visual">
               <CaseVisual item={item} priority />
