@@ -23,12 +23,12 @@ export default function AboutPage() {
         </div>
         <div className="about-photo">
           <Image
-            src="/images/monique-talking.jpg"
-            alt="Monique McIntosh smiling at the camera"
+            src="/images/monique-cutout.webp"
+            alt="Monique McIntosh holding a phone"
             fill
             priority
             sizes="(min-width: 1024px) 360px, 70vw"
-            style={{ objectFit: "cover" }}
+            style={{ objectFit: "cover", objectPosition: "50% 10%" }}
           />
         </div>
       </header>

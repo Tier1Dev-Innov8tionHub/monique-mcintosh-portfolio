@@ -12,7 +12,6 @@ export const person = {
   instagram: "https://www.instagram.com/iam.moniquemcintosh/",
   tiktok: "https://www.tiktok.com/@moonthego_",
   discovery: "https://tidycal.com/moniquemcintosh/15-minute-meeting",
-  shadow: "https://iammoniquemcintosh.com/shadow-consultancy",
   hub: "https://www.innov8tionhub.com/",
   hubAbout: "https://www.innov8tionhub.com/about",
   hubEssay: "https://www.innov8tionhub.com/blog/why-i-started-innov8tion-hub",
@@ -40,10 +39,7 @@ export const services = [
   { name: "Digital Content Production" },
   { name: "Book Me As A Speaker", href: "mailto:hello@iammoniquemcintosh.com?subject=Speaking%20enquiry" },
   { name: "Book A Consultation Session", href: "https://tidycal.com/moniquemcintosh/15-minute-meeting" },
-  {
-    name: "Marketing Shadow Consultancy",
-    href: "https://iammoniquemcintosh.com/shadow-consultancy",
-  },
+  { name: "Marketing Shadow Consultancy" },
 ];
 
 export const clients = [
@@ -145,7 +141,7 @@ export const cases: CaseStudy[] = [
     client: "Kamila's Kitchen and Kamila McDonald",
     figure: "150%+",
     figureLabel: "above attendance target",
-    gallery: ["/images/kamila-kitchen.jpg", "/images/kamila-sushi.jpg", "/images/event-welcome.jpg", "/images/event-night.jpg"],
+    gallery: ["/images/kamila-sushi.jpg", "/images/event-welcome.jpg", "/images/event-night.jpg"],
     kicker: "Partnerships",
     title: "Kamila McDonald and her brands",
     summary:

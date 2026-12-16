@@ -39,17 +39,19 @@ export function SpeakingVideo({ video }: { video: VideoConfig }) {
               style={{ objectFit: "cover" }}
               priority
             />
-            <div className="video-shade" />
-            <button
-              type="button"
-              className="video-play"
-              onClick={start}
-              disabled={!ready}
-              aria-label={ready ? `Play video: ${video.title}` : "Video coming soon"}
-            >
-              <PlayIcon width={26} height={26} />
-            </button>
-            {!ready && <span className="video-badge">Full clip coming soon</span>}
+            {ready && (
+              <>
+                <div className="video-shade" />
+                <button
+                  type="button"
+                  className="video-play"
+                  onClick={start}
+                  aria-label={`Play video: ${video.title}`}
+                >
+                  <PlayIcon width={26} height={26} />
+                </button>
+              </>
+            )}
           </>
         )}
       </div>

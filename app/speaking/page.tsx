@@ -86,7 +86,7 @@ export default function SpeakingPage() {
           </figure>
         </div>
       </section>
-      <ClosingCta />
+      <ClosingCta variant="speaking" />
     </>
   );
 }

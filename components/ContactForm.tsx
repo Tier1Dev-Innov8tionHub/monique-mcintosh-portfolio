@@ -37,7 +37,7 @@ export function ContactForm() {
         <SendIcon /> Send message
       </button>
       {sent && (
-        <p className="form-note" role="status">
+        <p className="form-note" role="status" aria-live="polite">
           Your email app should open with the message ready to send.
         </p>
       )}

@@ -5,7 +5,7 @@ import { ArrowRightIcon, MailIcon } from "@/components/Icons";
 import { ListRows } from "@/components/ListRows";
 import { Reveal } from "@/components/Reveal";
 import { WorkCard } from "@/components/WorkCard";
-import { person } from "@/lib/content";
+import { person, quote } from "@/lib/content";
 import { siteCopy, speakingItems } from "@/lib/copy";
 import { selectedWork } from "@/lib/work";
 
@@ -13,7 +13,7 @@ export default function HomePage() {
   const { hero, focus, work, speaking, organizations } = siteCopy;
   return (
     <>
-      <section className="hero">
+      <section className="hero on-navy">
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="status">
@@ -35,12 +35,11 @@ export default function HomePage() {
           <div className="hero-portrait">
             <div className="portrait-panel">
               <Image
-                src="/images/monique-portrait.jpg"
+                src="/images/monique-cutout.webp"
                 alt="Monique McIntosh holding a phone"
                 fill
                 priority
-                sizes="(min-width: 1024px) 420px, 80vw"
-                style={{ objectFit: "cover", objectPosition: "50% 20%" }}
+                sizes="(min-width: 1024px) 440px, 90vw"
               />
             </div>
             <p className="portrait-tag">
@@ -95,7 +94,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section-tint speaking-section" id="speaking" aria-labelledby="speaking-title">
+      <section className="on-navy section speaking-section" id="speaking" aria-labelledby="speaking-title">
         <div className="container">
           <div className="section-head">
             <div>
@@ -131,7 +130,10 @@ export default function HomePage() {
           <Reveal>
             <figure className="testimonial">
               <span className="help-kicker">Testimonial</span>
-              <blockquote>{organizations.testimonial}</blockquote>
+              <blockquote>“{quote.text}”</blockquote>
+              <figcaption>
+                {quote.name}, {quote.role}
+              </figcaption>
             </figure>
           </Reveal>
         </div>

@@ -22,7 +22,8 @@ export default function WorkPage() {
         <p className="lede">{siteCopy.work.intro}</p>
       </header>
 
-      <section className="section container">
+      <section className="section container" aria-labelledby="selected-title">
+        <h2 id="selected-title" className="sr-only">Selected work</h2>
         <div className="work-list">
           {selectedWork.map((item, i) => (
             <WorkCard key={item.slug} item={item} index={i} total={selectedWork.length} />

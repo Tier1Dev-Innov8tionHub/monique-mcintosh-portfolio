@@ -28,7 +28,6 @@ export default async function WorkDetail({ params }: { params: Promise<Params> }
   const next = allWork[(idx + 1) % allWork.length];
   const hasGallery = Boolean(item.gallery && item.gallery.length > 0);
   const meta: { label: string; value: string }[] = [];
-  if (item.role) meta.push({ label: "Role", value: item.role });
   if (item.client) meta.push({ label: "Client", value: item.client });
   if (item.period) meta.push({ label: "Period", value: item.period });
   meta.push({ label: "Headline", value: `${item.figure} · ${item.figureLabel}` });
@@ -79,7 +78,7 @@ export default async function WorkDetail({ params }: { params: Promise<Params> }
         {item.gallery && hasGallery && (
           <div className="container gallery" data-count={item.gallery.length}>
             {item.gallery.map((src, i) => (
-              <ParallaxImage key={src} src={src} alt={`${item.title} — image ${i + 1}`} priority={i === 0} />
+              <ParallaxImage key={src} src={src} alt={`${item.title}: photo ${i + 1} of ${item.gallery?.length ?? 1}`} priority={i === 0} />
             ))}
           </div>
         )}

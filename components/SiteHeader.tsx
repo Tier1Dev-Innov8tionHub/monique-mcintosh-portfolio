@@ -14,7 +14,7 @@ export function SiteHeader() {
         <Link className="brand" href="/">
           <Image
             className="brand-avatar"
-            src="/images/monique-portrait.jpg"
+            src="/images/monique-cutout.webp"
             alt=""
             width={44}
             height={44}

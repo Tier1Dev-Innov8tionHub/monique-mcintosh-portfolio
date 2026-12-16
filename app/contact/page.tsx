@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ArrowRightIcon } from "@/components/Icons";
 import { ContactForm } from "@/components/ContactForm";
 import { person } from "@/lib/content";
 import { siteCopy } from "@/lib/copy";
@@ -46,22 +46,17 @@ export default function ContactPage() {
             <span>TikTok</span>
             <a href={person.tiktok}>tiktok.com/@moonthego_</a>
           </li>
-          <li>
-            <span>Shadow consultancy</span>
-            <a href={person.shadow}>iammoniquemcintosh.com/shadow-consultancy</a>
-          </li>
         </ul>
       </div>
-      <div className="container band">
-        <Image
-          src="/images/kingston-sunset.jpg"
-          alt="Kingston at sunset, seen from the hills"
-          fill
-          sizes="100vw"
-          style={{ objectFit: "cover", objectPosition: "50% 45%" }}
-        />
-        <p className="band-caption">Photo: Kingston, Jamaica</p>
-      </div>
+      <section className="container cta-panel" aria-labelledby="call-title">
+        <div>
+          <h2 id="call-title">Prefer to talk it through?</h2>
+          <p>Book a free 15-minute conversation. Based in {person.location}.</p>
+        </div>
+        <a className="button" href={person.discovery}>
+          Book a 15-minute call <ArrowRightIcon />
+        </a>
+      </section>
     </>
   );
 }
