@@ -60,7 +60,7 @@ export default function ContactPage() {
           sizes="100vw"
           style={{ objectFit: "cover", objectPosition: "50% 45%" }}
         />
-        <p className="band-caption">{siteCopy.contact.footer}</p>
+        <p className="band-caption">Photo: Kingston, Jamaica</p>
       </div>
     </>
   );

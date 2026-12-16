@@ -1,10 +1,10 @@
 export const person = {
   name: "Monique McIntosh",
-  location: "Kingston, Jamaica",
+  location: "North Carolina",
   title: "Professional Digital Marketer, Freelance Marketing Consultant, Educator & Speaker",
   greeting: "Hi, I'm Monique!",
   degree: "M.S. Technical Communication, NC State",
-  degreeStatus: "In progress",
+  degreeStatus: "In progress, expected May 2028",
   email: "hello@iammoniquemcintosh.com",
   phone: "876 291 8819",
   phoneHref: "tel:+18762918819",
@@ -277,14 +277,14 @@ export const roles: Role[] = [
 
 export const education = [
   {
-    years: "In progress",
+    years: "In progress, expected May 2028",
     credential: "M.S. in Technical Communication",
     school: "North Carolina State University",
   },
   {
-    years: "2015",
-    credential: "B.A. in Integrated Marketing Communications, First Class Honours",
-    school: "The University of the West Indies",
+    years: "2023",
+    credential: "Fundamentals of Sales Management",
+    school: "TGL Group",
   },
   {
     years: "2019",
@@ -292,9 +292,9 @@ export const education = [
     school: "Digital Marketing Institute",
   },
   {
-    years: "2023",
-    credential: "Fundamentals of Sales Management",
-    school: "TGL Group",
+    years: "2015",
+    credential: "B.A. in Integrated Marketing Communications, First Class Honours",
+    school: "The University of the West Indies",
   },
 ];
 

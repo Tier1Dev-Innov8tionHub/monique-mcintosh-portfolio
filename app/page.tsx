@@ -22,6 +22,7 @@ export default function HomePage() {
             </p>
             <h1>{hero.headline}</h1>
             <p className="lede">{hero.sub}</p>
+            <p className="lede lede-soft">{hero.degreeLine}</p>
             <div className="hero-actions">
               <a className="button" href={`mailto:${person.email}`}>
                 {hero.primaryCta} <MailIcon />

@@ -20,10 +20,10 @@ export const metadata: Metadata = {
     default: `${person.name} · ${siteCopy.tagline}`,
     template: `%s · ${person.name}`,
   },
-  description: siteCopy.hero.sub,
+  description: `${siteCopy.hero.sub} ${siteCopy.hero.status}. Based in ${person.location}.`,
   openGraph: {
     title: `${person.name} · ${siteCopy.tagline}`,
-    description: siteCopy.hero.status,
+    description: `${siteCopy.hero.status}. Based in ${person.location}.`,
     images: [{ url: "/images/monique-portrait.jpg", width: 766, height: 1361 }],
   },
 };

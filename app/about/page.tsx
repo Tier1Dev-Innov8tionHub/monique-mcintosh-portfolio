@@ -8,7 +8,7 @@ import { siteCopy } from "@/lib/copy";
 
 export const metadata: Metadata = {
   title: "About",
-  description: siteCopy.hero.sub,
+  description: `${siteCopy.hero.sub} Based in ${person.location}.`,
 };
 
 export default function AboutPage() {
@@ -39,7 +39,7 @@ export default function AboutPage() {
             <h2 className="col-heading">{person.greeting}</h2>
             <p className="prose">{intro}</p>
             <p className="prose">
-              {person.degree} ({person.degreeStatus.toLowerCase()}). Based in {person.location}.
+              {person.degree}. {person.degreeStatus}. Based in {person.location}.
             </p>
             <p className="prose">
               <Link className="text-link" href="/experience">

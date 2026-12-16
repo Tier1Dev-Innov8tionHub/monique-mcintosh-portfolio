@@ -5,7 +5,9 @@ export const siteCopy = {
   hero: {
     headline: "I teach people to use new technology, and I write the story that makes it stick.",
     sub: "Digital marketer, educator and speaker. For years I’ve trained entrepreneurs, creatives and teams to adopt digital tools, and marketed products to the people who use them. Now I’m formalizing that practice in a Master’s in Technical Communication, with a focus on AI adoption.",
-    status: "Open to AI adoption and product marketing roles",
+    status: "Seeking a Summer 2027 internship in AI adoption or product marketing",
+    degreeLine:
+      "M.S. in Technical Communication, NC State. In progress, expected May 2028. Based in North Carolina.",
     primaryCta: "Email Monique",
     secondaryCta: "See the work",
   },
@@ -100,10 +102,10 @@ export const siteCopy = {
       "Dr. Esther Zeledon, Founder and CEO of Be Act Change, shared a video testimonial after working with Monique as a digital strategy and marketing coaching client.",
   },
   contact: {
-    headline: "Hiring for AI adoption or product marketing?",
+    headline: "Hosting a Summer 2027 internship in AI adoption or product marketing?",
     body: "I’d like to hear what your team is trying to launch or roll out.",
     cta: "Start a conversation",
-    footer: "Monique McIntosh, Kingston, Jamaica",
+    footer: "Monique McIntosh, North Carolina",
   },
 };
 
